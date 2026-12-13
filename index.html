@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imenye prototype</title>
+<meta name="claude:search" content="A clickable phone prototype of Imenye, a platform that matches university students into mixed teams to build real projects for paying clients. Testers can sign up as a student, post and pay for a client brief, review work as a mentor and approve profiles and form teams as an admin, in English, Kinyarwanda or French. Navy and orange app screens inside a phone frame, with animated team matching, a Mobile Money approval step and confetti on success.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#1E3A8A;--or:#F97316;--lt:#F4F7FB;--ink:#111827;--bg:light-dark(#E6ECF6,#0d1530);--card:#fff;--mut:#4b5563;--line:#d7deea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Open Sans",system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 12px}
+h1,h2,h3,.btn{font-family:Montserrat,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.wrap{display:flex;gap:40px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:1100px}
+.intro{max-width:360px;color:light-dark(var(--ink),#e8eefc)}
+.intro h1{font-size:44px;line-height:1.05;margin:0 0 12px;color:light-dark(var(--navy),#fff)}
+.intro p{margin:0 0 10px}.intro small{opacity:.75}
+.tasks{list-style:none;padding:0;margin:14px 0}.tasks li{padding:8px 0;border-top:1px solid light-dark(#c9d3e6,#2a3766)}
+.tasks b{color:light-dark(var(--navy),#fdba74)}
+.phone{width:min(390px,100%);height:800px;background:var(--lt);border-radius:40px;border:10px solid #0b1226;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px #0b122640;color:var(--ink)}
+.top{background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px}
+.top b{font-family:Montserrat;font-weight:800;letter-spacing:.5px;font-size:19px}
+.top .dot{width:13px;height:13px;border-radius:50%;background:var(--or);flex:none}
+.top button{background:none;border:0;color:#fff;font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:0 6px}
+.top .home{margin-left:auto}
+.langs{display:flex;background:#ffffff1f;border-radius:10px;padding:2px}
+.langs button{min-height:36px;min-width:36px;font-size:12px;font-weight:700;border-radius:8px}
+.langs button.on{background:var(--or);color:var(--ink)}
+.top button:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.role{background:#FFF1E6;color:#7c2d12;font-size:12px;font-weight:700;padding:5px 14px}
+.scr{flex:1;overflow-y:auto;padding:18px}
+.scr h2{font-size:22px;line-height:1.15;margin:4px 0 10px;color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.btn{display:block;width:100%;min-height:48px;border-radius:12px;border:0;font-weight:700;font-size:16px;cursor:pointer;margin:8px 0}
+.pri{background:var(--or);color:var(--ink)}.sec{background:var(--navy);color:#fff}.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.sm{display:inline-block;width:auto;min-height:40px;padding:0 14px;font-size:14px;margin:6px 6px 0 0}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #9aa6bf;border-radius:10px;background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--navy);color:var(--navy);background:#fff;border-radius:20px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:40px}
+.chip.on{background:var(--navy);color:#fff}
+.fee{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}.fee span:last-child{text-align:right}.fee:last-child{border:0;font-weight:700}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}
+.track div{font-size:11px;line-height:1.3;text-align:center;padding-top:8px;border-top:5px solid #c9d3e6;color:var(--mut)}
+.track .done{border-color:var(--navy);color:var(--navy);font-weight:600}.track .now{border-color:var(--or);color:var(--ink);font-weight:700}
+.bar{height:10px;background:#dfe6f3;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.mut{color:var(--mut);font-size:14px}.tag{display:inline-block;background:#FFF1E6;color:#7c2d12;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center}.av{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.badge{display:inline-block;border:2px solid var(--or);border-radius:20px;padding:4px 10px;font-size:13px;margin:3px 3px 0 0;font-weight:600}
+.err{color:#b91c1c;font-size:14px;min-height:20px;margin:6px 0 0}
+.staff{display:flex;gap:8px}.staff .btn{flex:1}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}.chk:last-child{border:0}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--navy)}
+.rule{display:flex;justify-content:space-between;padding:4px 0;font-size:14px;font-weight:600}
+.ok{color:#166534}.no{color:#b91c1c}
+.phone{position:relative}
+.scr.anim>*{animation:up .38s cubic-bezier(.2,.7,.2,1) both}
+.scr.anim>*:nth-child(2){animation-delay:.05s}.scr.anim>*:nth-child(3){animation-delay:.1s}.scr.anim>*:nth-child(4){animation-delay:.15s}.scr.anim>*:nth-child(5){animation-delay:.2s}.scr.anim>*:nth-child(n+6){animation-delay:.25s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{transition:transform .12s,box-shadow .2s}.btn:active{transform:scale(.97)}.pri:hover{box-shadow:0 6px 18px #f9731655}
+.hero{background:var(--navy);border-radius:18px;margin:0 0 14px;padding:6px 0 0;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto}
+.hero .ln{stroke:#ffffff55;stroke-width:2;stroke-dasharray:4 6;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.hero .nd{animation:bob 3s ease-in-out infinite}.hero .nd:nth-of-type(2){animation-delay:.4s}.hero .nd:nth-of-type(3){animation-delay:.8s}.hero .nd:nth-of-type(4){animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.hero .core{animation:pulse 2.4s ease-in-out infinite;transform-origin:180px 104px}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.how{counter-reset:h;list-style:none;padding:0;margin:0 0 12px}
+.how li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:15px}
+.how li::before{counter-increment:h;content:counter(h);flex:none;width:28px;height:28px;border-radius:50%;background:var(--or);color:var(--ink);font:700 14px/28px Montserrat,sans-serif;text-align:center}
+.wait{display:grid;place-items:center;text-align:center;height:100%;gap:18px;padding:20px}
+.orbit{position:relative;width:200px;height:200px}
+.orbit .av{position:absolute;left:83px;top:83px;animation:gather 2s cubic-bezier(.5,0,.2,1) both}
+.orbit .av:nth-child(1){--x:-80px;--y:-60px}.orbit .av:nth-child(2){--x:80px;--y:-60px;animation-delay:.15s}.orbit .av:nth-child(3){--x:-80px;--y:60px;animation-delay:.3s}.orbit .av:nth-child(4){--x:80px;--y:60px;animation-delay:.45s}
+.orbit .av{background:var(--navy)}.orbit .me{background:var(--or);color:var(--ink);animation:none;left:78px;top:78px;width:44px;height:44px}
+@keyframes gather{0%{transform:translate(calc(var(--x)*2),calc(var(--y)*2));opacity:0}60%{opacity:1}100%{transform:translate(var(--x),var(--y))}}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid #dfe6f3;border-top-color:var(--or);animation:rot .9s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.momo{background:#FFCC00;color:#111827;border-radius:16px;padding:16px;text-align:left;width:100%}
+.momo b{font-family:Montserrat,sans-serif}
+.toast{position:absolute;left:14px;right:14px;bottom:18px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px #0006;animation:tin .4s both,tout .4s 3.6s both;z-index:5}
+.toast i{width:10px;height:10px;border-radius:50%;background:var(--or);flex:none}
+@keyframes tin{from{opacity:0;transform:translateY(16px)}}@keyframes tout{to{opacity:0;transform:translateY(16px)}}
+.bar i{transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.badge{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}.badge:nth-child(3){animation-delay:.12s}.badge:nth-child(4){animation-delay:.24s}.badge:nth-child(5){animation-delay:.36s}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.cf{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;z-index:6;pointer-events:none;animation:fall 1.8s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),860px) rotate(var(--r));opacity:.2}}
+</style>
+<div class="wrap">
+<div class="intro">
+<h1>Try Imenye</h1>
+<p>Please click through these tasks, then fill in the feedback form. Use EN, RW or FR at the top of the phone to change the language.</p>
+<ol class="tasks">
+<li><b>Student.</b> Sign up and see your review status, then open your team dashboard and portfolio page.</li>
+<li><b>Client.</b> Go back to Start, post a project and pay by Mobile Money.</li>
+<li><b>Mentor.</b> From Start, open the mentor view, check the team's work and send it to the client.</li>
+<li><b>Client.</b> Accept the delivery or ask for changes.</li>
+<li><b>Admin.</b> From Start, open the admin view, approve profiles and form a team that passes the rule.</li>
+</ol>
+<small>Sample data only. No real payment is taken.</small>
+</div>
+<div class="phone" role="application" aria-label="Imenye app prototype">
+<div class="top"><span class="dot"></span><b>IMENYE</b><button class="home" id="home" type="button"></button><div class="langs" id="langs"><button type="button" data-l="en">EN</button><button type="button" data-l="rw">RW</button><button type="button" data-l="fr">FR</button></div></div>
+<div class="role" id="role" hidden></div>
+<div class="scr" id="scr" aria-live="polite"></div>
+</div>
+</div>
+<script>
+{
+const D = {
+en:{how_h:'How it works',how:['Sign up with your field and free hours','Get matched into a mixed team with a mentor','Build a real client project and earn a verified portfolio'],match_wait:'Matching you with students from other fields...',toast_c:'New comment from the client',momo_h:'Approve on your phone',momo_p:'We sent a payment request of 437,000 RWF to {p}. Enter your Mobile Money PIN on your phone to approve it.',momo_w:'Waiting for your approval...',hero_team:'Your team',home:'Start',r_st:'Student view',r_cl:'Client view',r_me:'Mentor view',r_ad:'Admin view',
+start_h:'Build Real Projects. Bridge the Skills Gap.',start_p:'Join a mixed team of students from different fields and build a real project for a real client, with a mentor beside you.',
+for_st:'For students',st_info:'12 week cohort, about 6 hours a week, 10 USD per cohort.',join:'Join a Team',
+for_cl:'For startups, SMEs and NGOs',cl_info:'Post a project brief. A mentored student team delivers it in 12 weeks for 300 USD.',post:'Post a Project',
+staff:'Imenye staff',mentor_v:'Mentor view',admin_v:'Admin view',
+signup_h:'Create your student profile',name:'Full name',uni:'University',uni_ch:'Choose your university',other:'Other',field:'Your field (choose one)',
+fields:['Software engineering','Law','Data science','Business','Design','Communications'],hours:'Free hours each week',
+fee1:'Cohort fee (12 weeks)',fee2:'Paid only after your team is ready',fee3:'Due today',submit:'Submit profile',err_st:'Please add your name, university and field.',
+status_h:'Thanks{n}. Your profile is in.',tr1:['Submitted','Under review','Team forming','Team ready'],next_h:'What happens now',
+next_p:'The Imenye team checks your profile and matches you with students from at least three fields who share {h} free hours a week with you. Expected by Friday. We will email and text you.',
+skip:'For this test, skip ahead to see your team once it is ready.',see_team:'See my team (Team ready)',
+client:'Client: Kigali youth NGO (sample) · Mentor: Eric N.',sprint:'Sprint 3 of 6',nextup:'Next update Thu 18 Dec',done45:'45% of the project done',
+team:'Your team',ccom:'Client comment',ccom_t:'"The attendance chart is great. Can it also split by district?"',tasks:'Your tasks',tasks_t:'Clean the March attendance data · Draft the district chart',
+viewport:'View my portfolio page',leave:'Leave cohort',leave_h:'Leave this cohort?',leave_p:'You can leave at any time. If you leave before Sprint 2 ends, your 10 USD fee is refunded in full. After that, it is not refunded, and your team gets a reserve student.',stay:'Stay in my team',
+port_h:'Aline U. · Verified project',port_t:'Attendance dashboard for a Kigali youth NGO',port_p:'Role: data analyst in a team of four (data science, software engineering, law, business). Delivered in 12 weeks.',
+acc_tag:'Accepted by client',badges:'Skill badges',bnames:['Data cleaning','Dashboard design','Client communication','Agile sprints'],signoff:'Client sign off',signoff_t:'"The team delivered a dashboard our staff use every week."',
+copy:'Copy link to share',copied:'Link copied.',nocopy:'Copy is not available here.',
+brief_h:'Post a project brief',org:'Organisation name',otype:'Organisation type',choose:'Choose one',otypes:['Startup','SME','NGO'],ptitle:'Project title',ph:'For example: booking website for our clinic',deliver:'What should the team deliver?',cont:'Continue to payment',err_cl:'Please add your organisation, its type and a project title.',
+pay_h:'Review and pay',pf1:'Project fee (12 weeks, mentored team)',pf2:'Review rounds included',pf3:'Extra costs',pf3v:'None without your approval',pf4:'Total today',pf4v:'300 USD (about 437,000 RWF)',
+paywith:'Pay with',choosem:'Choose a method',card:'Card',phone:'Mobile Money number',paybtn:'Pay 300 USD',back:'Back',err_pay:'Please choose a payment method.',
+paid_h:'Payment received',tr2:['Paid','Under review','Team matched','In progress'],paid_p:'Your brief{t} is with the Imenye team. We confirm your team and mentor within 5 working days and email you a receipt now.',
+skip2:'For this test, the team has now built your project. Next, open the mentor view from Start to check it.',to_start:'Go to Start',
+rev_h:'Final delivery is ready',rev_b:'Team Umuco submitted the final version',rev_p:'Checked by mentor Eric N. Includes the website, a handover guide and the source files. Review round 1 of 2.',accept:'Accept delivery',reqch:'Request changes',
+ch_q:'What should change?',ch_p:'This uses review round 1 of 2. There is no extra charge.',send:'Send to the team',acc_h:'Project accepted',acc_p:'Thank you. Each student now gets a verified portfolio page with your sign off, and you will get a short survey about the team.',backstart:'Back to start',sent_h:'Sent to the team',sent_p:'The team and the mentor see your request on their dashboard. You get the new version within one week.',
+adm_h:'Profiles to review',adm_p:'Approve complete profiles, or send one back with a note.',approve:'Approve',sendback:'Send back',approved:'Approved',sentback:'Sent back: no skills listed',hrs:'h a week',noskills:'No skills listed',
+form_team:'Form a team',match_h:'Form a team',match_p:'Tick 4 to 6 approved students. The rule needs at least 3 different fields and 6 shared free hours a week.',
+r_size:'Team size (4 to 6)',r_fields:'Different fields (3 or more)',r_hours:'Shared free hours (6 or more)',mentor:'Mentor',brief:'Client brief',approve_team:'Approve team',blocked:'Blocked: the team does not meet the rule yet.',
+team_ok_h:'Team approved',team_ok_p:'The students, the mentor and the client are notified, and the team dashboard opens.',need_appr:'Approve at least 4 profiles first.',
+men_h:'Team Umuco',men_p:'Check the team\'s work before it goes to the client.',men_sub:'Submitted for review: final website and handover guide',
+checks:['Matches the client\'s brief','Tested on a phone','Handover guide included','Every student contributed'],men_send:'Send to client',men_return:'Return to team with a note',men_err:'Tick all four checks before sending to the client.',men_note:'Note to the team',
+men_sent_h:'Sent to the client',men_sent_p:'The client can now accept the delivery or request changes.',see_client:'See it as the client',men_ret_h:'Returned to the team',men_ret_p:'The team sees your note on their dashboard.'},
+
+rw:{how_h:'Uko bikora',how:['Iyandikishe ugaragaza ishami n\'amasaha y\'ubusa','Uhuzwa n\'itsinda rivanze rifite umujyanama','Mukora umushinga nyawo, ukabona urupapuro rw\'ibikorwa rwemejwe'],match_wait:'Turaguhuza n\'abanyeshuri bo mu yandi mashami...',toast_c:'Igitekerezo gishya cy\'umukiriya',momo_h:'Emeza kuri telefoni yawe',momo_p:'Twohereje icyifuzo cyo kwishyura RWF 437,000 kuri {p}. Andika PIN ya Mobile Money kuri telefoni yawe ubyemeze.',momo_w:'Dutegereje ko wemeza...',hero_team:'Itsinda ryawe',home:'Ahabanza',r_st:'Urubuga rw\'umunyeshuri',r_cl:'Urubuga rw\'umukiriya',r_me:'Urubuga rw\'umujyanama',r_ad:'Urubuga rw\'umuyobozi',
+start_h:'Kora imishinga nyayo. Ziba icyuho cy\'ubumenyi.',start_p:'Injira mu itsinda ry\'abanyeshuri biga amashami atandukanye, mukorere umukiriya nyawe umushinga nyawo, mufashijwe n\'umujyanama.',
+for_st:'Ku banyeshuri',st_info:'Icyiciro cy\'ibyumweru 12, amasaha nka 6 mu cyumweru, USD 10 ku cyiciro.',join:'Injira mu Itsinda',
+for_cl:'Ku bigo bitangira, ibigo bito n\'imiryango itegamiye kuri Leta',cl_info:'Tanga umushinga wawe. Itsinda ry\'abanyeshuri rifite umujyanama riwukora mu byumweru 12 ku USD 300.',post:'Tanga Umushinga',
+staff:'Abakozi ba Imenye',mentor_v:'Umujyanama',admin_v:'Umuyobozi',
+signup_h:'Fungura umwirondoro wawe',name:'Amazina yombi',uni:'Kaminuza',uni_ch:'Hitamo kaminuza yawe',other:'Indi',field:'Ishami wiga (hitamo rimwe)',
+fields:['Ubwubatsi bwa porogaramu','Amategeko','Isesengura ry\'amakuru','Ubucuruzi','Igishushanyo','Itumanaho'],hours:'Amasaha y\'ubusa buri cyumweru',
+fee1:'Amafaranga y\'icyiciro (ibyumweru 12)',fee2:'Yishyurwa itsinda ryawe rimaze kwitegura',fee3:'Ayo kwishyura uyu munsi',submit:'Ohereza umwirondoro',err_st:'Andika amazina yawe, kaminuza n\'ishami wiga.',
+status_h:'Murakoze{n}. Umwirondoro wawe wakiriwe.',tr1:['Byoherejwe','Birasuzumwa','Itsinda rirakorwa','Itsinda ryiteguye'],next_h:'Igikurikiraho',
+next_p:'Itsinda rya Imenye rirasuzuma umwirondoro wawe, rikaguhuza n\'abanyeshuri bo mu mashami nibura atatu musangiye amasaha {h} y\'ubusa mu cyumweru. Igisubizo bitarenze ku wa Gatanu. Tuzakoherereza email n\'ubutumwa bugufi.',
+skip:'Muri iri suzuma, simbuka urebe itsinda ryawe rimaze kwitegura.',see_team:'Reba itsinda ryanjye',
+client:'Umukiriya: umuryango w\'urubyiruko i Kigali (urugero) · Umujyanama: Eric N.',sprint:'Icyiciro cya 3 kuri 6',nextup:'Raporo itaha: ku wa Kane 18 Ukuboza',done45:'45% by\'umushinga byarangiye',
+team:'Itsinda ryawe',ccom:'Igitekerezo cy\'umukiriya',ccom_t:'"Igishushanyo cy\'ubwitabire ni cyiza. Mwakigabanya no ku turere?"',tasks:'Imirimo yawe',tasks_t:'Gusukura amakuru y\'ubwitabire bwa Werurwe · Gutegura igishushanyo cy\'uturere',
+viewport:'Reba urupapuro rw\'ibikorwa byanjye',leave:'Va mu cyiciro',leave_h:'Urashaka kuva muri iki cyiciro?',leave_p:'Ushobora kuvamo igihe icyo ari cyo cyose. Uvuyemo mbere y\'uko icyiciro cya 2 kirangira, usubizwa USD 10 yose. Nyuma yaho ntusubizwa, kandi itsinda ryawe rihabwa undi munyeshuri usimbura.',stay:'Guma mu itsinda ryanjye',
+port_h:'Aline U. · Umushinga wemejwe',port_t:'Imbonerahamwe y\'ubwitabire y\'umuryango w\'urubyiruko i Kigali',port_p:'Inshingano: usesengura amakuru mu itsinda ry\'abantu bane (isesengura ry\'amakuru, ubwubatsi bwa porogaramu, amategeko, ubucuruzi). Wakozwe mu byumweru 12.',
+acc_tag:'Wemejwe n\'umukiriya',badges:'Ibimenyetso by\'ubumenyi',bnames:['Gusukura amakuru','Gukora imbonerahamwe','Kuvugana n\'umukiriya','Gukora mu byiciro (Agile)'],signoff:'Icyemezo cy\'umukiriya',signoff_t:'"Itsinda ryaduhaye imbonerahamwe abakozi bacu bakoresha buri cyumweru."',
+copy:'Koporora umurongo wo gusangiza',copied:'Umurongo wakoporowe.',nocopy:'Gukoporora ntibishoboka hano.',
+brief_h:'Tanga umushinga wawe',org:'Izina ry\'ikigo',otype:'Ubwoko bw\'ikigo',choose:'Hitamo kimwe',otypes:['Ikigo gitangira','Ikigo gito','Umuryango utegamiye kuri Leta'],ptitle:'Umutwe w\'umushinga',ph:'Urugero: urubuga rwo gufata gahunda ku ivuriro ryacu',deliver:'Itsinda rikwiye kuguha iki?',cont:'Komeza wishyure',err_cl:'Andika izina ry\'ikigo, ubwoko bwacyo n\'umutwe w\'umushinga.',
+pay_h:'Suzuma wishyure',pf1:'Igiciro cy\'umushinga (ibyumweru 12, itsinda rifite umujyanama)',pf2:'Inshuro zo gusuzuma zirimo',pf3:'Ibindi biciro',pf3v:'Nta na kimwe utabyemeye',pf4:'Igiteranyo uyu munsi',pf4v:'USD 300 (hafi RWF 437,000)',
+paywith:'Ishyura ukoresheje',choosem:'Hitamo uburyo',card:'Ikarita',phone:'Nimero ya Mobile Money',paybtn:'Ishyura USD 300',back:'Subira inyuma',err_pay:'Hitamo uburyo bwo kwishyura.',
+paid_h:'Ubwishyu bwakiriwe',tr2:['Byishyuwe','Birasuzumwa','Itsinda ryabonetse','Birakorwa'],paid_p:'Umushinga wawe{t} wageze ku itsinda rya Imenye. Tuzakwemeza itsinda n\'umujyanama mu minsi 5 y\'akazi, kandi ubu turakoherereza inyemezabwishyu kuri email.',
+skip2:'Muri iri suzuma, itsinda ryarangije umushinga wawe. Ubu fungura urubuga rw\'umujyanama uhereye Ahabanza urisuzume.',to_start:'Jya Ahabanza',
+rev_h:'Umusaruro wa nyuma wabonetse',rev_b:'Itsinda Umuco ryohereje verisiyo ya nyuma',rev_p:'Byasuzumwe n\'umujyanama Eric N. Birimo urubuga, imfashanyigisho yo kurukoresha n\'amadosiye y\'inkomoko. Isuzuma rya 1 kuri 2.',accept:'Emeza umusaruro',reqch:'Saba impinduka',
+ch_q:'Ni iki gikwiye guhinduka?',ch_p:'Ibi ni isuzuma rya 1 kuri 2. Nta mafaranga y\'inyongera.',send:'Ohereza itsinda',acc_h:'Umushinga wemejwe',acc_p:'Murakoze. Buri munyeshuri ahabwa urupapuro rw\'ibikorwa rwemejwe n\'icyemezo cyanyu, kandi muzohererezwa ibibazo bike ku itsinda.',backstart:'Subira Ahabanza',sent_h:'Byoherejwe itsinda',sent_p:'Itsinda n\'umujyanama babona icyifuzo cyanyu ku rubuga rwabo. Verisiyo nshya muzayibona mu cyumweru kimwe.',
+adm_h:'Imyirondoro yo gusuzuma',adm_p:'Emeza imyirondoro yuzuye, cyangwa usubize ufite icyo abura ugaragaza icyo.',approve:'Emeza',sendback:'Subiza',approved:'Byemejwe',sentback:'Wasubijwe: nta bumenyi bwanditse',hrs:'h mu cyumweru',noskills:'Nta bumenyi bwanditse',
+form_team:'Kora itsinda',match_h:'Kora itsinda',match_p:'Hitamo abanyeshuri 4 kugeza kuri 6 bemejwe. Itegeko risaba nibura amashami 3 atandukanye n\'amasaha 6 y\'ubusa basangiye mu cyumweru.',
+r_size:'Umubare (4 kugeza 6)',r_fields:'Amashami atandukanye (nibura 3)',r_hours:'Amasaha basangiye (nibura 6)',mentor:'Umujyanama',brief:'Umushinga w\'umukiriya',approve_team:'Emeza itsinda',blocked:'Byahagaritswe: itsinda ntiriruzuza itegeko.',
+team_ok_h:'Itsinda ryemejwe',team_ok_p:'Abanyeshuri, umujyanama n\'umukiriya bamenyeshejwe, kandi urubuga rw\'itsinda rurafunguka.',need_appr:'Banza wemeze nibura imyirondoro 4.',
+men_h:'Itsinda Umuco',men_p:'Suzuma akazi k\'itsinda mbere y\'uko kagera ku mukiriya.',men_sub:'Byoherejwe ngo bisuzumwe: urubuga rwa nyuma n\'imfashanyigisho',
+checks:['Bihuye n\'icyo umukiriya yasabye','Byageragerejwe kuri telefoni','Imfashanyigisho irimo','Buri munyeshuri yagize uruhare'],men_send:'Ohereza umukiriya',men_return:'Subiza itsinda ufite ubutumwa',men_err:'Emeza ibintu bine byose mbere yo kohereza umukiriya.',men_note:'Ubutumwa ku itsinda',
+men_sent_h:'Byoherejwe umukiriya',men_sent_p:'Umukiriya ashobora kwemeza umusaruro cyangwa gusaba impinduka.',see_client:'Bireba nk\'umukiriya',men_ret_h:'Byasubijwe itsinda',men_ret_p:'Itsinda ribona ubutumwa bwawe ku rubuga rwaryo.'},
+
+fr:{how_h:'Comment ça marche',how:['Inscrivez-vous avec votre filière et vos heures libres','Rejoignez une équipe mixte avec un mentor','Réalisez un vrai projet client et obtenez un portfolio vérifié'],match_wait:'Nous vous associons à des étudiants d\'autres filières...',toast_c:'Nouveau commentaire du client',momo_h:'Validez sur votre téléphone',momo_p:'Nous avons envoyé une demande de paiement de 437 000 RWF au {p}. Saisissez votre code PIN Mobile Money sur votre téléphone pour valider.',momo_w:'En attente de votre validation...',hero_team:'Votre équipe',home:'Accueil',r_st:'Espace étudiant',r_cl:'Espace client',r_me:'Espace mentor',r_ad:'Espace admin',
+start_h:'Réalisez de vrais projets. Comblez le fossé des compétences.',start_p:'Rejoignez une équipe d\'étudiants de filières différentes et réalisez un vrai projet pour un vrai client, accompagnés d\'un mentor.',
+for_st:'Pour les étudiants',st_info:'Cohorte de 12 semaines, environ 6 heures par semaine, 10 USD par cohorte.',join:'Rejoindre une équipe',
+for_cl:'Pour les startups, PME et ONG',cl_info:'Publiez un projet. Une équipe d\'étudiants encadrée le livre en 12 semaines pour 300 USD.',post:'Publier un projet',
+staff:'Équipe Imenye',mentor_v:'Espace mentor',admin_v:'Espace admin',
+signup_h:'Créez votre profil étudiant',name:'Nom complet',uni:'Université',uni_ch:'Choisissez votre université',other:'Autre',field:'Votre filière (un seul choix)',
+fields:['Génie logiciel','Droit','Science des données','Commerce','Design','Communication'],hours:'Heures libres par semaine',
+fee1:'Frais de cohorte (12 semaines)',fee2:'Payés une fois votre équipe prête',fee3:'À payer aujourd\'hui',submit:'Envoyer le profil',err_st:'Ajoutez votre nom, votre université et votre filière.',
+status_h:'Merci{n}. Votre profil est bien reçu.',tr1:['Envoyé','En examen','Équipe en formation','Équipe prête'],next_h:'Et maintenant',
+next_p:'L\'équipe Imenye vérifie votre profil et vous associe à des étudiants d\'au moins trois filières qui partagent {h} heures libres par semaine avec vous. Réponse prévue d\'ici vendredi. Vous recevrez un email et un SMS.',
+skip:'Pour ce test, passez directement à votre équipe une fois prête.',see_team:'Voir mon équipe',
+client:'Client : ONG de jeunesse à Kigali (exemple) · Mentor : Eric N.',sprint:'Sprint 3 sur 6',nextup:'Prochain point : jeudi 18 déc.',done45:'45 % du projet réalisé',
+team:'Votre équipe',ccom:'Commentaire du client',ccom_t:'« Le graphique de présence est très bien. Peut-il aussi être réparti par district ? »',tasks:'Vos tâches',tasks_t:'Nettoyer les données de présence de mars · Préparer le graphique par district',
+viewport:'Voir ma page portfolio',leave:'Quitter la cohorte',leave_h:'Quitter cette cohorte ?',leave_p:'Vous pouvez partir à tout moment. Si vous partez avant la fin du Sprint 2, vos 10 USD sont remboursés en totalité. Ensuite, ils ne sont pas remboursés et votre équipe reçoit un étudiant remplaçant.',stay:'Rester dans mon équipe',
+port_h:'Aline U. · Projet vérifié',port_t:'Tableau de bord de présence pour une ONG de jeunesse à Kigali',port_p:'Rôle : analyste de données dans une équipe de quatre (science des données, génie logiciel, droit, commerce). Livré en 12 semaines.',
+acc_tag:'Accepté par le client',badges:'Badges de compétences',bnames:['Nettoyage de données','Tableaux de bord','Communication client','Sprints agiles'],signoff:'Validation du client',signoff_t:'« L\'équipe a livré un tableau de bord que notre personnel utilise chaque semaine. »',
+copy:'Copier le lien à partager',copied:'Lien copié.',nocopy:'La copie n\'est pas disponible ici.',
+brief_h:'Publier un projet',org:'Nom de l\'organisation',otype:'Type d\'organisation',choose:'Choisissez',otypes:['Startup','PME','ONG'],ptitle:'Titre du projet',ph:'Exemple : site de réservation pour notre clinique',deliver:'Que doit livrer l\'équipe ?',cont:'Continuer vers le paiement',err_cl:'Ajoutez votre organisation, son type et un titre de projet.',
+pay_h:'Vérifier et payer',pf1:'Prix du projet (12 semaines, équipe encadrée)',pf2:'Tours de révision inclus',pf3:'Frais supplémentaires',pf3v:'Aucun sans votre accord',pf4:'Total aujourd\'hui',pf4v:'300 USD (environ 437 000 RWF)',
+paywith:'Payer avec',choosem:'Choisissez un moyen',card:'Carte',phone:'Numéro Mobile Money',paybtn:'Payer 300 USD',back:'Retour',err_pay:'Choisissez un moyen de paiement.',
+paid_h:'Paiement reçu',tr2:['Payé','En examen','Équipe trouvée','En cours'],paid_p:'Votre projet{t} est chez l\'équipe Imenye. Nous confirmons votre équipe et votre mentor sous 5 jours ouvrables et vous envoyons un reçu par email.',
+skip2:'Pour ce test, l\'équipe a terminé votre projet. Ouvrez maintenant l\'espace mentor depuis l\'accueil pour le vérifier.',to_start:'Aller à l\'accueil',
+rev_h:'La livraison finale est prête',rev_b:'L\'équipe Umuco a envoyé la version finale',rev_p:'Vérifié par le mentor Eric N. Comprend le site, un guide de prise en main et les fichiers sources. Tour de révision 1 sur 2.',accept:'Accepter la livraison',reqch:'Demander des changements',
+ch_q:'Que faut-il changer ?',ch_p:'Ceci utilise le tour 1 sur 2. Sans frais supplémentaires.',send:'Envoyer à l\'équipe',acc_h:'Projet accepté',acc_p:'Merci. Chaque étudiant reçoit une page portfolio vérifiée avec votre validation, et vous recevrez un court questionnaire sur l\'équipe.',backstart:'Retour à l\'accueil',sent_h:'Envoyé à l\'équipe',sent_p:'L\'équipe et le mentor voient votre demande sur leur tableau de bord. Vous recevez la nouvelle version sous une semaine.',
+adm_h:'Profils à examiner',adm_p:'Approuvez les profils complets, ou renvoyez-en un avec une note.',approve:'Approuver',sendback:'Renvoyer',approved:'Approuvé',sentback:'Renvoyé : aucune compétence indiquée',hrs:'h par semaine',noskills:'Aucune compétence indiquée',
+form_team:'Former une équipe',match_h:'Former une équipe',match_p:'Cochez 4 à 6 étudiants approuvés. La règle exige au moins 3 filières différentes et 6 heures libres communes par semaine.',
+r_size:'Taille (4 à 6)',r_fields:'Filières différentes (3 ou plus)',r_hours:'Heures communes (6 ou plus)',mentor:'Mentor',brief:'Projet client',approve_team:'Approuver l\'équipe',blocked:'Bloqué : l\'équipe ne respecte pas encore la règle.',
+team_ok_h:'Équipe approuvée',team_ok_p:'Les étudiants, le mentor et le client sont avertis, et le tableau de bord de l\'équipe s\'ouvre.',need_appr:'Approuvez d\'abord au moins 4 profils.',
+men_h:'Équipe Umuco',men_p:'Vérifiez le travail de l\'équipe avant qu\'il parte chez le client.',men_sub:'Soumis pour revue : site final et guide de prise en main',
+checks:['Conforme à la demande du client','Testé sur téléphone','Guide de prise en main inclus','Chaque étudiant a contribué'],men_send:'Envoyer au client',men_return:'Renvoyer à l\'équipe avec une note',men_err:'Cochez les quatre points avant d\'envoyer au client.',men_note:'Note à l\'équipe',
+men_sent_h:'Envoyé au client',men_sent_p:'Le client peut maintenant accepter la livraison ou demander des changements.',see_client:'Voir côté client',men_ret_h:'Renvoyé à l\'équipe',men_ret_p:'L\'équipe voit votre note sur son tableau de bord.'}
+};
+const S = document.getElementById('scr'), R = document.getElementById('role');
+let lang = 'en';
+try { lang = localStorage.getItem('imenye-lang') || 'en'; } catch (e) {}
+const st = {field:-1, name:'', uni:'', hours:'6', org:'', title:'', profs:{}, pick:[], view:'start'};
+const PROFS = [['AU','Aline U.',2,6,1],['KM','Kevin M.',0,8,1],['DI','Diane I.',1,6,1],['JB','Jean B.',3,6,1],['GK','Grace K.',0,4,0],['PN','Paul N.',1,6,1]];
+const t = k => D[lang][k];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const track = (a, n) => `<div class="track">${a.map((x,i)=>`<div class="${i<n?'done':i===n?'now':''}">${x}</div>`).join('')}</div>`;
+const ROLE = {matching:'r_st',momo:'r_cl',signup:'r_st',status:'r_st',dash:'r_st',leave:'r_st',port:'r_st',brief:'r_cl',pay:'r_cl',paid:'r_cl',review:'r_cl',changes:'r_cl',accepted:'r_cl',sent:'r_cl',admin:'r_ad',match:'r_ad',teamok:'r_ad',mentor:'r_me',msent:'r_me',mret:'r_me'};
+function ruleState() {
+  const p = st.pick.map(i => PROFS[i]);
+  const fields = new Set(p.map(x => x[2])).size, hrs = p.length ? Math.min(...p.map(x => x[3])) : 0;
+  return {n:p.length, fields, hrs, ok:p.length>=4 && p.length<=6 && fields>=3 && hrs>=6};
+}
+const V = {
+start: () => `${hero()}<h2>${t('start_h')}</h2><p class="mut">${t('start_p')}</p>
+<div class="card"><b>${t('how_h')}</b><ol class="how">${t('how').map(x=>`<li>${x}</li>`).join('')}</ol></div>
+<div class="card"><b>${t('for_st')}</b><p class="mut">${t('st_info')}</p><button class="btn pri" data-go="signup">${t('join')}</button></div>
+<div class="card"><b>${t('for_cl')}</b><p class="mut">${t('cl_info')}</p><button class="btn sec" data-go="brief">${t('post')}</button></div>
+<div class="card"><b>${t('staff')}</b><div class="staff"><button class="btn ghost" data-go="mentor">${t('mentor_v')}</button><button class="btn ghost" data-go="admin">${t('admin_v')}</button></div></div>`,
+signup: () => `<h2>${t('signup_h')}</h2>
+<label for="nm">${t('name')}</label><input id="nm" value="${esc(st.name)}" autocomplete="name">
+<label for="un">${t('uni')}</label><select id="un"><option value="">${t('uni_ch')}</option>${['African Leadership University','University of Rwanda','Carnegie Mellon University Africa',t('other')].map((u,i)=>`<option value="u${i}"${st.uni==='u'+i?' selected':''}>${u}</option>`).join('')}</select>
+<label>${t('field')}</label><div class="chips">${t('fields').map((f,i)=>`<button type="button" class="chip${st.field===i?' on':''}" data-f="${i}" aria-pressed="${st.field===i}">${f}</button>`).join('')}</div>
+<label for="hr">${t('hours')}</label><select id="hr">${['4','6','8','10'].map(h=>`<option${h===st.hours?' selected':''}>${h}</option>`).join('')}</select>
+<div class="card" style="margin-top:14px"><div class="fee"><span>${t('fee1')}</span><span>10 USD</span></div><div class="fee"><span>${t('fee2')}</span><span>0 USD</span></div><div class="fee"><span>${t('fee3')}</span><span>0 USD</span></div></div>
+<p class="err" id="er"></p><button class="btn pri" id="sub">${t('submit')}</button>`,
+status: () => `<h2>${t('status_h').replace('{n}', st.name?', '+esc(st.name.split(' ')[0]):'')}</h2>${track(t('tr1'),1)}
+<div class="card"><b>${t('next_h')}</b><p class="mut">${t('next_p').replace('{h}', esc(st.hours))}</p></div>
+<p class="mut">${t('skip')}</p><button class="btn sec" data-go="matching">${t('see_team')}</button>`,
+dash: () => `<h2>Team Umuco</h2><p class="mut">${t('client')}</p>
+<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><b>${t('sprint')}</b><span class="tag">${t('nextup')}</span></div><div class="bar" style="margin-top:8px"><i style="width:45%"></i></div><p class="mut" style="margin:6px 0 0">${t('done45')}</p></div>
+<div class="card"><b>${t('team')}</b>${[0,1,2,3].map(i=>{const p=PROFS[i];return `<div class="row" style="margin-top:8px"><span class="av">${p[0]}</span><span>${p[1]}<br><span class="mut">${t('fields')[p[2]]}</span></span></div>`}).join('')}</div>
+<div class="card"><b>${t('ccom')}</b><p class="mut" style="margin:6px 0 0">${t('ccom_t')}</p></div>
+<div class="card"><b>${t('tasks')}</b><p class="mut" style="margin:6px 0 0">${t('tasks_t')}</p></div>
+<button class="btn pri" data-go="port">${t('viewport')}</button><button class="btn ghost" data-go="leave">${t('leave')}</button>`,
+leave: () => `<h2>${t('leave_h')}</h2><div class="card"><p style="margin:0">${t('leave_p')}</p></div><button class="btn sec" data-go="dash">${t('stay')}</button><button class="btn ghost" data-go="start">${t('leave')}</button>`,
+port: () => `<h2>${t('port_h')}</h2>
+<div class="card"><b>${t('port_t')}</b><p class="mut">${t('port_p')}</p><span class="tag">${t('acc_tag')}</span></div>
+<div class="card"><b>${t('badges')}</b><br>${t('bnames').map(b=>`<span class="badge">${b}</span>`).join('')}</div>
+<div class="card"><b>${t('signoff')}</b><p class="mut" style="margin:6px 0 0">${t('signoff_t')}</p></div>
+<button class="btn pri" id="cp">${t('copy')}</button><p class="mut" id="cpm"></p>`,
+brief: () => `<h2>${t('brief_h')}</h2>
+<label for="og">${t('org')}</label><input id="og" value="${esc(st.org)}">
+<label for="ot">${t('otype')}</label><select id="ot"><option value="">${t('choose')}</option>${t('otypes').map(o=>`<option>${o}</option>`).join('')}</select>
+<label for="tt">${t('ptitle')}</label><input id="tt" value="${esc(st.title)}" placeholder="${t('ph')}">
+<label for="ds">${t('deliver')}</label><textarea id="ds" rows="3"></textarea>
+<p class="err" id="er"></p><button class="btn sec" id="nx">${t('cont')}</button>`,
+pay: () => `<h2>${t('pay_h')}</h2>
+<div class="card"><div class="fee"><span>${t('pf1')}</span><span>300 USD</span></div><div class="fee"><span>${t('pf2')}</span><span>2</span></div><div class="fee"><span>${t('pf3')}</span><span>${t('pf3v')}</span></div><div class="fee"><span>${t('pf4')}</span><span>${t('pf4v')}</span></div></div>
+<label for="pm">${t('paywith')}</label><select id="pm"><option value="">${t('choosem')}</option><option>MTN Mobile Money</option><option>Airtel Money</option><option>${t('card')}</option></select>
+<label for="ph">${t('phone')}</label><input id="ph" inputmode="tel" placeholder="078 000 0000">
+<p class="err" id="er"></p><button class="btn pri" id="py">${t('paybtn')}</button><button class="btn ghost" data-go="brief">${t('back')}</button>`,
+paid: () => `<h2>${t('paid_h')}</h2>${track(t('tr2'),1)}
+<div class="card"><p style="margin:0">${t('paid_p').replace('{t}', st.title?' "'+esc(st.title)+'"':'')}</p></div>
+<p class="mut">${t('skip2')}</p><button class="btn sec" data-go="start">${t('to_start')}</button>`,
+review: () => `<h2>${t('rev_h')}</h2><div class="card"><b>${t('rev_b')}</b><p class="mut">${t('rev_p')}</p></div>
+<button class="btn pri" data-go="accepted">${t('accept')}</button><button class="btn ghost" data-go="changes">${t('reqch')}</button>`,
+changes: () => `<h2>${t('reqch')}</h2><label for="cm">${t('ch_q')}</label><textarea id="cm" rows="4"></textarea><p class="mut">${t('ch_p')}</p><button class="btn sec" data-go="sent">${t('send')}</button><button class="btn ghost" data-go="review">${t('back')}</button>`,
+sent: () => `<h2>${t('sent_h')}</h2><div class="card"><p style="margin:0">${t('sent_p')}</p></div><button class="btn pri" data-go="start">${t('backstart')}</button>`,
+accepted: () => `<h2>${t('acc_h')}</h2><div class="card"><p style="margin:0">${t('acc_p')}</p></div><button class="btn pri" data-go="start">${t('backstart')}</button>`,
+admin: () => `<h2>${t('adm_h')}</h2><p class="mut">${t('adm_p')}</p>
+${PROFS.map((p,i)=>{const s=st.profs[i];return `<div class="card"><div class="row"><span class="av">${p[0]}</span><span><b>${p[1]}</b><br><span class="mut">${t('fields')[p[2]]} · ${p[3]} ${t('hrs')}${p[4]?'':' · '+t('noskills')}</span></span></div>
+${s==='a'?`<p class="ok" style="margin:8px 0 0;font-weight:600">${t('approved')}</p>`:s==='b'?`<p class="no" style="margin:8px 0 0;font-weight:600">${t('sentback')}</p>`:
+`<button class="btn sec sm" data-ap="${i}">${t('approve')}</button><button class="btn ghost sm" data-sb="${i}">${t('sendback')}</button>`}</div>`}).join('')}
+<p class="err" id="er"></p><button class="btn pri" id="ft">${t('form_team')}</button>`,
+match: () => { const r = ruleState(); return `<h2>${t('match_h')}</h2><p class="mut">${t('match_p')}</p>
+<div class="card">${PROFS.map((p,i)=>st.profs[i]==='a'?`<label class="chk"><input type="checkbox" data-pk="${i}"${st.pick.includes(i)?' checked':''}><span><b>${p[1]}</b> <span class="mut">${t('fields')[p[2]]} · ${p[3]} ${t('hrs')}</span></span></label>`:'').join('')}</div>
+<div class="card" id="rules">${rules(r)}</div>
+<label for="mn">${t('mentor')}</label><select id="mn"><option>Eric N.</option><option>Claudine M.</option></select>
+<label for="bf">${t('brief')}</label><select id="bf"><option>${st.title?esc(st.title):'Kigali youth NGO: data dashboard'}</option></select>
+<p class="err" id="er"></p><button class="btn pri" id="at">${t('approve_team')}</button>`; },
+teamok: () => `<h2>${t('team_ok_h')}</h2><div class="card"><p style="margin:0">${t('team_ok_p')}</p></div><button class="btn pri" data-go="start">${t('backstart')}</button>`,
+mentor: () => `<h2>${t('men_h')}</h2><p class="mut">${t('men_p')}</p>
+<div class="card"><b>${t('men_sub')}</b><p class="mut" style="margin:6px 0 0">${st.title?esc(st.title):'Kigali youth NGO'} · ${t('sprint').replace('3','6')}</p></div>
+<div class="card">${t('checks').map((c,i)=>`<label class="chk"><input type="checkbox" data-ck="${i}"><span>${c}</span></label>`).join('')}</div>
+<label for="mnote">${t('men_note')}</label><textarea id="mnote" rows="2"></textarea>
+<p class="err" id="er"></p><button class="btn pri" id="ms">${t('men_send')}</button><button class="btn ghost" data-go="mret">${t('men_return')}</button>`,
+matching: () => `<div class="wait"><div class="orbit">${[1,2,3,5].map(i=>`<span class="av">${PROFS[i][0]}</span>`).join('')}<span class="av me">${esc((st.name||'You').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span></div><p><b>${t('match_wait')}</b></p></div>`,
+momo: () => `<div class="wait"><div class="momo"><b>${t('momo_h')}</b><p style="margin:8px 0 0">${t('momo_p').replace('{p}', esc(st.phone||'078 000 0000'))}</p></div><div class="spin"></div><p class="mut">${t('momo_w')}</p></div>`,
+msent: () => `<h2>${t('men_sent_h')}</h2><div class="card"><p style="margin:0">${t('men_sent_p')}</p></div><button class="btn sec" data-go="review">${t('see_client')}</button>`,
+mret: () => `<h2>${t('men_ret_h')}</h2><div class="card"><p style="margin:0">${t('men_ret_p')}</p></div><button class="btn pri" data-go="mentor">${t('back')}</button>`
+};
+function hero() {
+  const f = t('fields'), P = [[62,58],[298,58],[62,150],[298,150]];
+  return `<div class="hero" aria-hidden="true"><svg viewBox="0 0 360 200">${P.map(([x,y])=>`<line class="ln" x1="${x}" y1="${y}" x2="180" y2="104"/>`).join('')}
+${P.map(([x,y],i)=>`<g class="nd"><circle cx="${x}" cy="${y}" r="22" fill="#fff"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#1E3A8A">${['SE','LAW','DS','BIZ'][i]}</text><text x="${x}" y="${y+(y<104?-30:40)}" text-anchor="middle" font-family="Open Sans" font-size="11" fill="#fff">${f[[0,1,2,3][i]]}</text></g>`).join('')}
+<g class="core"><circle cx="180" cy="104" r="36" fill="#F97316"/><text x="180" y="109" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="12" fill="#111827">${t('hero_team')}</text></g></svg></div>`;
+}
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti() {
+  if (calm) return; const ph = document.querySelector('.phone'), C = ['#F97316','#1E3A8A','#FFCC00','#ffffff','#60a5fa'];
+  for (let i = 0; i < 44; i++) { const c = document.createElement('span'); c.className = 'cf';
+    c.style.left = Math.random()*100 + '%'; c.style.background = C[i % C.length];
+    c.style.setProperty('--dx', (Math.random()*160-80) + 'px'); c.style.setProperty('--r', (Math.random()*720-360) + 'deg');
+    c.style.animationDelay = Math.random()*0.3 + 's'; ph.appendChild(c); setTimeout(() => c.remove(), 2300); }
+}
+function toast(k) {
+  const ph = document.querySelector('.phone'), d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role','status');
+  d.innerHTML = `<i></i><span>${t(k)}</span>`; ph.appendChild(d); setTimeout(() => d.remove(), 4200);
+}
+let timer;
+function rules(r) {
+  const line = (k, v, ok) => `<div class="rule"><span>${t(k)}</span><span class="${ok?'ok':'no'}">${v} ${ok?'✓':'✗'}</span></div>`;
+  return line('r_size', r.n, r.n>=4&&r.n<=6) + line('r_fields', r.fields, r.fields>=3) + line('r_hours', r.hrs, r.hrs>=6);
+}
+function go(v) {
+  clearTimeout(timer); document.querySelectorAll('.toast').forEach(x => x.remove()); st.view = v; S.classList.remove('anim'); S.innerHTML = V[v](); S.scrollTop = 0; void S.offsetWidth; S.classList.add('anim');
+  if (v === 'matching') timer = setTimeout(() => go('dash'), calm ? 600 : 2600);
+  if (v === 'momo') timer = setTimeout(() => go('paid'), calm ? 600 : 2800);
+  if (v === 'dash') { const bi = S.querySelector('.bar i'); if (bi) { bi.style.width = '0'; requestAnimationFrame(() => requestAnimationFrame(() => bi.style.width = '45%')); } timer = setTimeout(() => toast('toast_c'), 1400); }
+  if (v === 'accepted' || v === 'teamok' || v === 'paid') confetti();
+  document.getElementById('home').textContent = t('home');
+  document.documentElement.lang = lang === 'rw' ? 'rw' : lang;
+  R.hidden = !ROLE[v]; R.textContent = ROLE[v] ? t(ROLE[v]) : '';
+  for (const b of document.querySelectorAll('#langs button')) { b.classList.toggle('on', b.dataset.l === lang); b.setAttribute('aria-pressed', b.dataset.l === lang); }
+}
+const val = id => document.getElementById(id).value.trim();
+const err = k => { document.getElementById('er').textContent = t(k); };
+document.getElementById('home').addEventListener('click', () => go('start'));
+document.getElementById('langs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (st.view === 'signup') { st.name = val('nm'); st.hours = val('hr'); st.uni = val('un'); }
+  if (st.view === 'brief') { st.org = val('og'); st.title = val('tt'); }
+  lang = b.dataset.l; try { localStorage.setItem('imenye-lang', lang); } catch (x) {}
+  go(st.view);
+});
+S.addEventListener('change', e => {
+  const pk = e.target.dataset.pk;
+  if (pk !== undefined) {
+    const i = +pk; st.pick = e.target.checked ? [...st.pick, i] : st.pick.filter(x => x !== i);
+    document.getElementById('rules').innerHTML = rules(ruleState()); document.getElementById('er').textContent = '';
+  }
+});
+S.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) return go(b.dataset.go);
+  if (b.dataset.f !== undefined) { st.field = +b.dataset.f; st.name = val('nm'); st.hours = val('hr'); st.uni = val('un'); return go('signup'); }
+  if (b.dataset.ap !== undefined) { st.profs[b.dataset.ap] = 'a'; return go('admin'); }
+  if (b.dataset.sb !== undefined) { st.profs[b.dataset.sb] = 'b'; return go('admin'); }
+  if (b.id === 'sub') { st.name = val('nm'); st.hours = val('hr'); st.uni = val('un'); if (!st.name || !st.uni || st.field < 0) return err('err_st'); return go('status'); }
+  if (b.id === 'nx') { st.org = val('og'); st.title = val('tt'); if (!st.org || !st.title || !val('ot')) return err('err_cl'); return go('pay'); }
+  if (b.id === 'py') { if (!val('pm')) return err('err_pay'); st.phone = val('ph'); return go(document.getElementById('pm').selectedIndex === 3 ? 'paid' : 'momo'); }
+  if (b.id === 'ft') { if (Object.values(st.profs).filter(x => x === 'a').length < 4) return err('need_appr'); st.pick = st.pick.filter(i => st.profs[i] === 'a'); return go('match'); }
+  if (b.id === 'at') { if (!ruleState().ok) return err('blocked'); return go('teamok'); }
+  if (b.id === 'ms') { if (document.querySelectorAll('[data-ck]:checked').length < 4) return err('men_err'); return go('msent'); }
+  if (b.id === 'cp') { const m = document.getElementById('cpm'); try { navigator.clipboard.writeText('imenye.example/aline-u').then(()=>m.textContent=t('copied'),()=>m.textContent=t('nocopy')); } catch (x) { m.textContent = t('nocopy'); } }
+});
+go('start');
+}
+</script>
+</body></html>
